@@ -1,0 +1,36 @@
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Frontend
+node_modules/
+dist/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Test coverage
+.coverage
+.coverage.*
+htmlcov/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Deployment
+.vercel/
