@@ -33,7 +33,6 @@ high-level goals into structured, actionable task plans.
 
 ## AI-Assisted Development
 
-ChatGPT was used to assist with development guidance,
-code generation, debugging and test case preparation.
+ChatGPT was used to assist with code generation, debugging and test case preparation.
 The application uses Google Gemini for runtime AI
 task generation.
