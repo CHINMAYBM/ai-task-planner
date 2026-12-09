@@ -1,7 +1,8 @@
 
-const API_BASE_URL =
+const API_BASE_URL = (
   import.meta.env.VITE_API_URL ||
-  "http://127.0.0.1:8000";
+  "http://127.0.0.1:8000"
+).trim().replace(/\/+$/, "");
 
 export async function generateTaskPlan(goal) {
   const controller = new AbortController();
@@ -41,9 +42,7 @@ export async function generateTaskPlan(goal) {
     if (!response.ok) {
       if (Array.isArray(data.detail)) {
         throw new Error(
-          data.detail
-            .map((error) => error.msg)
-            .join(", ")
+          data.detail.map((error) => error.msg).join(", ")
         );
       }
 
@@ -55,6 +54,7 @@ export async function generateTaskPlan(goal) {
     }
 
     return data;
+
   } catch (error) {
     if (error.name === "AbortError") {
       throw new Error(
@@ -71,6 +71,7 @@ export async function generateTaskPlan(goal) {
     }
 
     throw error;
+
   } finally {
     clearTimeout(timeout);
   }

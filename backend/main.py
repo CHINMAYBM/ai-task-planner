@@ -1,5 +1,6 @@
 
 import os
+from fastapi.middleware.cors import CORSMiddleware
 import logging
 
 from fastapi import FastAPI, HTTPException
@@ -31,22 +32,24 @@ app = FastAPI(
 
 
 # CORS configuration
+# CORS configuration
 allowed_origins = [
     "http://localhost:5173",
-    "http://127.0.0.1:5173"
+    "http://127.0.0.1:5173",
+    "https://ai-task-planner-gamma-livid.vercel.app",
+    "https://ai-task-planner-nava-dhiti.vercel.app"
 ]
 
-frontend_url = os.getenv("FRONTEND_URL")
+frontend_url = os.getenv("FRONTEND_URL", "").strip().rstrip("/")
 
-if frontend_url:
-    allowed_origins.append(frontend_url.rstrip("/"))
-
+if frontend_url and frontend_url not in allowed_origins:
+    allowed_origins.append(frontend_url)
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
     allow_credentials=False,
-    allow_methods=["GET", "POST"],
+    allow_methods=["*"],
     allow_headers=["*"]
 )
 
