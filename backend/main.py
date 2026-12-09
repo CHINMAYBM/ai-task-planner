@@ -1,6 +1,6 @@
 
-import logging
 import os
+import logging
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,6 +13,7 @@ from services.ai_service import (
 )
 
 
+# Logging configuration
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s"
@@ -21,6 +22,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
+# FastAPI application
 app = FastAPI(
     title="AI Task Planner",
     description="AI-powered task breakdown application",
@@ -28,9 +30,8 @@ app = FastAPI(
 )
 
 
-app.add_middleware(
-    CORSMiddleware,
-    allowed_origins = [
+# CORS configuration
+allowed_origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173"
 ]
@@ -40,6 +41,7 @@ frontend_url = os.getenv("FRONTEND_URL")
 if frontend_url:
     allowed_origins.append(frontend_url.rstrip("/"))
 
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
@@ -47,9 +49,9 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["*"]
 )
-)
 
 
+# Home endpoint
 @app.get("/")
 def home():
     return {
@@ -57,6 +59,7 @@ def home():
     }
 
 
+# Health check endpoint
 @app.get("/health")
 def health_check():
     return {
@@ -64,6 +67,7 @@ def health_check():
     }
 
 
+# AI task generation endpoint
 @app.post("/api/plan", response_model=TaskPlan)
 def create_task_plan(request: GoalRequest):
 
